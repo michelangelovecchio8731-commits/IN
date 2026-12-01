@@ -1,0 +1,29 @@
+{
+  "name": "in",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:web": "turbo run dev --filter=@in/web",
+    "dev:ios": "pnpm --filter @in/ios start",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:types": "supabase gen types typescript --remote=${SUPABASE_DB_URL:-postgresql://postgres:postgres@127.0.0.1:54322/postgres} --schema public > packages/core/src/db/database.types.ts && prettier --write packages/core/src/db/database.types.ts"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1",
+    "supabase": "^3.4.0",
+    "turbo": "^2.11.13",
+    "typescript": "~6.0.3"
+  }
+}

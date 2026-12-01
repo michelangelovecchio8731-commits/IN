@@ -1,0 +1,35 @@
+@import 'tailwindcss';
+
+/* Colour values come from @in/core tokens (set on <html> in app/layout.tsx),
+   so the website and the iOS app can never drift apart. */
+@theme inline {
+  --color-background: var(--in-background);
+  --color-surface: var(--in-surface);
+  --color-surface-raised: var(--in-surface-raised);
+  --color-hairline: var(--in-hairline);
+  --color-text: var(--in-text);
+  --color-text-secondary: var(--in-text-secondary);
+  --color-text-tertiary: var(--in-text-tertiary);
+  --color-accent: var(--in-accent);
+  --color-on-accent: var(--in-on-accent);
+  --color-danger: var(--in-danger);
+  --font-serif: var(--font-cormorant), 'Times New Roman', serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+}
+
+html {
+  background: var(--in-background);
+  color: var(--in-text);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--in-accent);
+  color: var(--in-on-accent);
+}
