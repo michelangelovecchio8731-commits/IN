@@ -22,10 +22,15 @@
     "production": {
       "extends": "base",
       "autoIncrement": true,
-      "env": { "APP_VARIANT": "production" }
+      "env": { "APP_VARIANT": "production" },
+      "ios": { "image": "latest" }
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "ios": {
+        "appName": "In: Private Travel Club"
+      }
+    }
   }
 }

@@ -1,12 +1,11 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
-// 1. Your reverse-domain identifier (e.g. club.yourdomain.in). Change it before the
-//    first build: Apple ties the app to it.
-const BASE_BUNDLE_ID = process.env.APP_BUNDLE_ID ?? 'com.example.inclub';
-// 2. Paste the ID that `eas init` prints. It isn't a secret.
-const EAS_PROJECT_ID = process.env.EAS_PROJECT_ID ?? '';
+// The app's permanent identifier with Apple. Members never see it, but it can't change
+// once the app is on TestFlight, so change it before the first build if you want a
+// different one (any reverse-domain string you control, e.g. com.yourcompany.in).
+const BASE_BUNDLE_ID = process.env.APP_BUNDLE_ID ?? 'com.inmembers.app';
 
-// development: the dev client you install on your phone; preview: internal test builds;
+// development: the dev client for local work; preview: internal test builds;
 // production: TestFlight and the App Store. Each installs side by side.
 const variant = process.env.APP_VARIANT ?? 'development';
 const suffix = variant === 'production' ? '' : `.${variant}`;
@@ -15,6 +14,8 @@ const displayName =
 
 const background = '#0E0D0C';
 
+// `config` holds app.json, where `eas init` saves the Expo project ID (and owner).
+// Everything below merges with it rather than replacing it.
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: displayName,
@@ -26,9 +27,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   userInterfaceStyle: 'automatic',
   backgroundColor: background,
   ios: {
+    ...config.ios,
     bundleIdentifier: `${BASE_BUNDLE_ID}${suffix}`,
     supportsTablet: false,
-    config: { usesNonExemptEncryption: false },
+    config: { ...config.ios?.config, usesNonExemptEncryption: false },
   },
   plugins: [
     'expo-router',
@@ -52,6 +54,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ],
   ],
   extra: {
-    eas: EAS_PROJECT_ID ? { projectId: EAS_PROJECT_ID } : {},
+    ...config.extra,
+    eas: {
+      ...config.extra?.eas,
+      ...(process.env.EAS_PROJECT_ID ? { projectId: process.env.EAS_PROJECT_ID } : {}),
+    },
   },
 });

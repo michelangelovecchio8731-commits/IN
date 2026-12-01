@@ -3,13 +3,13 @@
 A members-only travel and lifestyle concierge: an iOS app for members, a website for
 applications and billing, and a web dashboard for concierges.
 
-| Path            | What                                                                            |
-| --------------- | ------------------------------------------------------------------------------- |
-| `apps/ios`      | Member app: Expo SDK 58, Expo Router with native tabs, EAS builds               |
-| `apps/web`      | Next.js 16: public site, Stripe, concierge dashboard, admin, member API         |
-| `packages/core` | Shared types (generated from the database), design tokens, ranking and matching |
-| `supabase`      | Migrations, row-level security, pgTAP tests, demo seed, local config            |
-| `docs`          | [The plan](docs/plan.md) and [the runbook](docs/runbook.md)                     |
+| Path            | What                                                                                                           |
+| --------------- | -------------------------------------------------------------------------------------------------------------- |
+| `apps/ios`      | Member app: Expo SDK 58, Expo Router with native tabs, EAS builds                                              |
+| `apps/web`      | Next.js 16: public site, Stripe, concierge dashboard, admin, member API                                        |
+| `packages/core` | Shared types (generated from the database), design tokens, ranking and matching                                |
+| `supabase`      | Migrations, row-level security, pgTAP tests, demo seed, local config                                           |
+| `docs`          | [The plan](docs/plan.md), [the runbook](docs/runbook.md), [iPhone and App Store](docs/iphone-and-app-store.md) |
 
 ## Quick start
 

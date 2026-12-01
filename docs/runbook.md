@@ -8,9 +8,8 @@ says otherwise.
 - **Node 22**: `node --version` should print `v22.x`.
 - **pnpm 10.28**: `npm install -g pnpm@10.28.0`
 - **Docker** running (Docker Desktop, or OrbStack on a Mac). The local Supabase stack runs in it.
-- **For the iPhone** (only from the "iPhone" section on): a paid Apple Developer Program
-  membership, an Expo account, and `npm install -g eas-cli`. No Mac or Xcode needed: EAS
-  builds the app in Expo's cloud.
+- **For the iPhone**: see [iphone-and-app-store.md](iphone-and-app-store.md). No Mac or
+  Xcode needed; Expo builds the app in its cloud.
 
 ## First run
 
@@ -90,76 +89,45 @@ select full_name, (select count(*) from member_notes) as private_notes_she_can_r
 from profiles where kind = 'member';
 ```
 
-## iPhone: development build
+## iPhone
 
-You do this once. After that, code changes reach your phone instantly.
+**Start with TestFlight:** follow [iphone-and-app-store.md](iphone-and-app-store.md). It works
+from a Windows PC with only a browser, and after a one-time setup each milestone reaches your
+phone by itself (I push a tag such as `ios-m4`; Expo builds it and sends it to TestFlight).
 
-1. Log in to Expo:
+**Development build (optional, later):** for live editing on a computer. The phone loads code
+from a development server on that computer, so changes appear on save. It needs the TestFlight
+setup above first (Expo project and Apple account). From `apps/ios`:
 
-   ```bash
-   eas login
-   ```
-
-2. Open `apps/ios/app.config.ts` and set `BASE_BUNDLE_ID` to your own reverse-domain ID,
-   e.g. `club.yourdomain.in`. Apple ties the app to it, so change it before the first build.
-
-3. Create the EAS project, from `apps/ios`:
-
-   ```bash
-   cd apps/ios
-   ```
-
-   ```bash
-   eas init
-   ```
-
-   It prints a project ID. Paste it into `EAS_PROJECT_ID` at the top of `app.config.ts`.
-
-4. Register your iPhone:
+1. Register your iPhone, then open the link on the phone and install the profile:
 
    ```bash
    eas device:create
    ```
 
-   Choose the website option, open the link on your iPhone, and install the profile
-   (Settings → Profile Downloaded → Install).
-
-5. Build the development app in Expo's cloud (10 to 20 minutes):
+2. Build the development app in Expo's cloud (10 to 20 minutes), then install **In (Dev)** from
+   the link it prints. If iOS asks for Developer Mode: Settings → Privacy & Security →
+   Developer Mode → On, then restart the phone.
 
    ```bash
    eas build --profile development --platform ios
    ```
 
-   The first time, let EAS sign in to your Apple account and create the certificate and
-   provisioning profile. When the build finishes, open the link it prints on your iPhone
-   and install **In (Dev)**. If iOS asks for Developer Mode: Settings → Privacy & Security →
-   Developer Mode → On, then restart the phone.
-
-6. Start the development server, back at the repository root:
-
-   ```bash
-   cd ../..
-   ```
+3. From the repository root, start the development server and open **In (Dev)** on the phone
+   (same Wi-Fi as the computer):
 
    ```bash
    pnpm dev:ios
    ```
 
-   With your phone on the same Wi-Fi as your computer, open **In (Dev)** and pick the server,
-   or scan the QR code in the terminal with the Camera. If your network blocks that, start
-   with a tunnel instead:
+   If your network blocks that, use a tunnel:
 
    ```bash
    pnpm --filter @in/ios start --tunnel
    ```
 
-**What you should see:** a dark splash with "In"; five native tabs (Home, Explore, Requests,
-Trips, Profile) with SF Symbols that turn brass when selected; large serif titles that
-shrink into a translucent header as you scroll; and on iOS 26, the Liquid Glass tab bar that
-tucks away as you scroll down. Each tab says which milestone fills it.
-
-**Rebuild only when native things change:** a new native module, fonts, the icon, or
-`app.config.ts`. Anything in TypeScript reloads on save.
+Rebuild only when native things change (a new native module, fonts, the icon, or
+`app.config.ts`); TypeScript changes reload on save.
 
 ## Continuous integration
 

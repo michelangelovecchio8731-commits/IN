@@ -1,0 +1,12 @@
+{
+  // GitHub Codespaces: a ready-made terminal in your browser, used for the one-time
+  // iPhone setup in docs/iphone-and-app-store.md. Nothing to install on your PC.
+  "name": "In",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "npm install --global pnpm@10.28.0 eas-cli && pnpm install",
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["docs/iphone-and-app-store.md"]
+    }
+  }
+}

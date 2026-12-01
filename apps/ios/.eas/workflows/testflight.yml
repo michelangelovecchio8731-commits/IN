@@ -1,0 +1,29 @@
+# Builds the App Store version of the app and sends it to TestFlight.
+#
+# Runs on Expo's servers when a tag starting with "ios-" is pushed to GitHub
+# (for example `ios-m4` at the end of milestone 4), or by hand with:
+#   eas workflow:run .eas/workflows/testflight.yml
+#
+# Needs the one-time setup in docs/iphone-and-app-store.md (Apple credentials and
+# the App Store Connect key are stored with Expo during the first build). New builds
+# reach the "Team (Expo)" TestFlight group automatically.
+name: TestFlight
+
+on:
+  push:
+    tags: ['ios-*']
+
+jobs:
+  build_ios:
+    name: Build for the App Store
+    type: build
+    params:
+      platform: ios
+      profile: production
+
+  testflight:
+    name: Send to TestFlight
+    type: testflight
+    needs: [build_ios]
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
